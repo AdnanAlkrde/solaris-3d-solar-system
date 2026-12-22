@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #f4f1ff;
+  background: #05040d;
+
+  --bg-main: #05040d;
+  --bg-panel: rgba(13, 10, 27, 0.88);
+  --bg-card: rgba(25, 19, 43, 0.85);
+
+  --purple: #a78bfa;
+  --purple-light: #c4b5fd;
+
+  --text-primary: #f4f1ff;
+  --text-secondary: #9992b4;
+
+  --border: rgba(167, 139, 250, 0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--purple-light);
+  outline-offset: 3px;
+}
+
+#root {
+  min-height: 100vh;
+}
