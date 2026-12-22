@@ -34,14 +34,18 @@ export function getPlanetPosition(planet, elapsedDays) {
     visualOrbitRadius,
   } = planet;
 
-  if (
-    orbitalPeriodDays <= 0 ||
-    eccentricity < 0 ||
-    eccentricity >= 1 ||
-    visualOrbitRadius <= 0
-  ) {
-    throw new Error(`Invalid orbital data for ${planet.name}`);
-  }
+if (
+  !Number.isFinite(orbitalPeriodDays) ||
+  orbitalPeriodDays <= 0 ||
+  !Number.isFinite(eccentricity) ||
+  eccentricity < 0 ||
+  eccentricity >= 1 ||
+  !Number.isFinite(visualOrbitRadius) ||
+  visualOrbitRadius <= 0 ||
+  !Number.isFinite(elapsedDays)
+) {
+  throw new Error(`Invalid orbital data for ${planet.name}`);
+}
 
   // Mean motion: radians per day.
   const meanMotion = TWO_PI / orbitalPeriodDays;
