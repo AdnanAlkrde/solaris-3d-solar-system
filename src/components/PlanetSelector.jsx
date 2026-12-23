@@ -5,7 +5,8 @@ function PlanetSelector({
   onSelectPlanet,
 }) {
   return (
-    <section className="planet-selector">
+    <section 
+    className="planet-selector">
       <div className="selector-heading">
         <div>
           <h3>Celestial Bodies</h3>
@@ -18,7 +19,7 @@ function PlanetSelector({
       </div>
 
       <div className="planet-list">
-        {planets.map((planet, index) => (
+        {planets.map((planet) => (
           <button
             key={planet.id}
             className={`planet-item ${
