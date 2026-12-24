@@ -1,9 +1,10 @@
-
 import { useState } from 'react'
 
 function ComparisonPanel({ planets }) {
   const [planetAId, setPlanetAId] = useState(planets?.[0]?.id || '')
-  const [planetBId, setPlanetBId] = useState(planets?.[2]?.id || planets?.[1]?.id || '')
+  const [planetBId, setPlanetBId] = useState(
+    planets?.[2]?.id || planets?.[1]?.id || '',
+  )
 
   if (!planets || planets.length < 2) return null
 
@@ -14,45 +15,45 @@ function ComparisonPanel({ planets }) {
     {
       label: 'Radius',
       unit: 'km',
-      key: 'radius',
+      key: 'radiusKm',
     },
     {
       label: 'Distance from Sun',
-      unit: 'km',
-      key: 'distanceFromSun',
+      unit: 'AU',
+      key: 'semiMajorAxisAU',
     },
     {
       label: 'Orbital Period',
       unit: 'days',
-      key: 'orbitalPeriod',
+      key: 'orbitalPeriodDays',
     },
     {
       label: 'Rotation Period',
       unit: 'hours',
-      key: 'rotationPeriod',
+      key: 'rotationPeriodHours',
     },
     {
       label: 'Axial Tilt',
-      unit: '°',
-      key: 'axialTilt',
+      unit: 'deg',
+      key: 'axialTiltDeg',
     },
     {
-      label: 'Orbital Inclination',
-      unit: '°',
-      key: 'orbitalInclination',
+      label: 'Eccentricity',
+      unit: '',
+      key: 'eccentricity',
     },
   ]
 
   const formatValue = (value) => {
-    if (value === undefined || value === null) return '—'
+    if (value === undefined || value === null) return 'N/A'
+
     return Number(value).toLocaleString('en-US', {
-      maximumFractionDigits: 2,
+      maximumFractionDigits: 6,
     })
   }
 
   return (
     <section className="comparison-panel">
-
       <div className="comparison-backgrounds">
         <div
           className="comparison-planet-bg comparison-planet-bg-a"
@@ -72,15 +73,17 @@ function ComparisonPanel({ planets }) {
       </div>
 
       <div className="comparison-content">
-
         <div className="comparison-header">
-          <span className="comparison-eyebrow">SOLARIS / DATA ANALYSIS</span>
+          <span className="comparison-eyebrow">
+            SOLARIS / DATA ANALYSIS
+          </span>
+
           <h2>PLANET COMPARISON</h2>
+
           <p>Explore the differences between two planets</p>
         </div>
 
         <div className="comparison-selectors">
-
           <div className="comparison-select-group">
             <label>PLANET A</label>
 
@@ -112,11 +115,9 @@ function ComparisonPanel({ planets }) {
               ))}
             </select>
           </div>
-
         </div>
 
         <div className="comparison-table">
-
           <div className="comparison-row comparison-table-header">
             <span>PROPERTY</span>
             <span>{planetA.name.toUpperCase()}</span>
@@ -129,25 +130,22 @@ function ComparisonPanel({ planets }) {
 
               <span className="comparison-value">
                 {formatValue(planetA[item.key])}
-                <small>{item.unit}</small>
+                {item.unit && <small> {item.unit}</small>}
               </span>
 
               <span className="comparison-value">
                 {formatValue(planetB[item.key])}
-                <small>{item.unit}</small>
+                {item.unit && <small> {item.unit}</small>}
               </span>
             </div>
           ))}
-
         </div>
 
         <div className="comparison-footer">
           <span>ASTRONOMICAL DATA</span>
-          <span> SOLARIS © 2026</span>
+          <span>SOLARIS © 2026</span>
         </div>
-
       </div>
-
     </section>
   )
 }

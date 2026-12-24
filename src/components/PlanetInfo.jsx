@@ -1,23 +1,46 @@
-
 function PlanetInfo({ planet, onClose }) {
   if (!planet) return null
 
   const infoItems = [
-    { label: 'Radius', value: planet.radius, unit: 'km' },
     {
-      label: 'Distance from Sun',
-      value: planet.distanceFromSun?.toLocaleString('en-US'),
+      label: 'Radius',
+      value: planet.radiusKm,
       unit: 'km',
     },
-    { label: 'Orbital Period', value: planet.orbitalPeriod?.toLocaleString('en-US'), unit: 'days' },
-    { label: 'Rotation Period', value: planet.rotationPeriod, unit: 'hours' },
-    { label: 'Axial Tilt', value: planet.axialTilt, unit: 'deg' },
     {
-      label: 'Orbital Inclination',
-      value: planet.orbitalInclination,
+      label: 'Distance from Sun',
+      value: planet.semiMajorAxisAU,
+      unit: 'AU',
+    },
+    {
+      label: 'Orbital Period',
+      value: planet.orbitalPeriodDays,
+      unit: 'days',
+    },
+    {
+      label: 'Rotation Period',
+      value: planet.rotationPeriodHours,
+      unit: 'hours',
+    },
+    {
+      label: 'Axial Tilt',
+      value: planet.axialTiltDeg,
       unit: 'deg',
     },
+    {
+      label: 'Eccentricity',
+      value: planet.eccentricity,
+      unit: '',
+    },
   ]
+
+  const formatValue = (value) => {
+    if (value === undefined || value === null) return 'N/A'
+
+    return Number(value).toLocaleString('en-US', {
+      maximumFractionDigits: 6,
+    })
+  }
 
   return (
     <section
@@ -61,8 +84,10 @@ function PlanetInfo({ planet, onClose }) {
               </span>
 
               <strong>
-                {item.value ?? 'N/A'}
-                {item.value != null && <small> {item.unit}</small>}
+                {formatValue(item.value)}
+                {item.unit && item.value != null && (
+                  <small> {item.unit}</small>
+                )}
               </strong>
             </div>
           ))}
