@@ -1338,3 +1338,245 @@ body {
   }
 }
 
+
+/* =========================================
+   SOLARIS - FINAL RESPONSIVE FIX
+========================================= */
+
+/* Tablet and smaller laptops */
+@media (max-width: 1100px) {
+  .solar-system-view {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "scene scene"
+      "controls selector"
+      "info info"
+      "comparison comparison";
+    gap: 22px;
+    padding: 22px;
+  }
+
+  .scene-placeholder {
+    width: 100%;
+    height: clamp(380px, 55vw, 550px);
+    min-height: 0;
+  }
+
+  .control-area,
+  .selector-area {
+    min-width: 0;
+  }
+
+  .planet-info {
+    width: 100%;
+    padding: 24px;
+  }
+
+  .planet-info-content {
+    grid-template-columns: minmax(180px, 250px) minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .planet-glow {
+    max-width: 230px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .solar-system-view {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "scene"
+      "controls"
+      "selector"
+      "info"
+      "comparison";
+    gap: 18px;
+    padding: 12px;
+  }
+
+  .scene-placeholder {
+    height: 320px;
+    min-height: 0;
+    border-radius: 16px;
+  }
+
+  .control-area,
+  .selector-area,
+  .info-area,
+  .comparison-area {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .planet-info {
+    width: 100%;
+    padding: 22px 16px;
+    margin: 16px auto;
+    border-radius: 16px;
+  }
+
+  .planet-info-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .planet-glow {
+    max-width: 190px;
+  }
+
+  .planet-info-details h2 {
+    font-size: 28px;
+  }
+
+  .planet-info-row {
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .planet-info-row span,
+  .planet-info-row strong {
+    font-size: 12px;
+  }
+
+  .comparison-panel {
+    padding: 18px 12px;
+    margin: 16px auto;
+    border-radius: 16px;
+  }
+
+  .comparison-header h2 {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .comparison-header p {
+    font-size: 12px;
+  }
+
+  .comparison-selectors {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .comparison-vs {
+    text-align: center;
+    padding: 0;
+  }
+
+  .comparison-row {
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+    gap: 4px;
+    padding: 12px 5px;
+  }
+
+  .comparison-row > span {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .comparison-table-header {
+    font-size: 8px;
+    letter-spacing: 0;
+  }
+
+  .comparison-label,
+  .comparison-value,
+  .comparison-difference {
+    font-size: 10px;
+  }
+
+  .comparison-value small,
+  .comparison-difference small {
+    font-size: 8px;
+  }
+
+  .comparison-legend {
+    gap: 10px;
+    font-size: 10px;
+  }
+
+  .comparison-footer {
+    flex-wrap: wrap;
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .time-navigation {
+    padding: 16px 12px;
+  }
+
+  .time-navigation-heading h3 {
+    font-size: 14px;
+  }
+
+  .time-navigation-heading p {
+    font-size: 11px;
+  }
+
+  .elapsed-time strong {
+    font-size: 20px;
+  }
+
+  .seek-input-group {
+    flex-direction: row;
+  }
+
+  .seek-input-group input {
+    font-size: 14px;
+  }
+
+  .seek-input-group button {
+    width: auto;
+    flex-shrink: 0;
+  }
+}
+
+/* Extra small mobile */
+@media (max-width: 380px) {
+  .solar-system-view {
+    padding: 8px;
+    gap: 14px;
+  }
+
+  .scene-placeholder {
+    height: 260px;
+  }
+
+  .comparison-panel {
+    padding: 14px 8px;
+  }
+
+  .comparison-row {
+    grid-template-columns:
+      minmax(0, 1.1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+    gap: 3px;
+    padding: 10px 3px;
+  }
+
+  .comparison-label,
+  .comparison-value,
+  .comparison-difference {
+    font-size: 9px;
+  }
+
+  .comparison-table-header {
+    font-size: 7px;
+  }
+
+  .seek-input-group {
+    flex-direction: column;
+  }
+
+  .seek-input-group button {
+    width: 100%;
+  }
+}
