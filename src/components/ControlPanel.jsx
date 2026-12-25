@@ -12,15 +12,31 @@ function ControlPanel({
   onSeekToDay,
 }) {
   const [targetDay, setTargetDay] = useState('')
+  const [error, setError] = useState('')
 
   const handleSeek = (event) => {
     event.preventDefault()
 
+    if (targetDay.trim() === '') {
+      setError('Please enter a simulation day.')
+      return
+    }
+
     const day = Number(targetDay)
 
-    if (!Number.isFinite(day) || day < 0) return
+    if (!Number.isFinite(day) || day < 0) {
+      setError('Please enter a valid non-negative day.')
+      return
+    }
 
-    onSeekToDay?.(day)
+    if (typeof onSeekToDay !== 'function') {
+      setError('Time navigation is not connected yet.')
+      return
+    }
+
+    onSeekToDay(day)
+    setTargetDay('')
+    setError('')
   }
 
   return (
@@ -107,14 +123,25 @@ function ControlPanel({
               min="0"
               step="any"
               value={targetDay}
-              onChange={(event) => setTargetDay(event.target.value)}
+              onChange={(event) => {
+                setTargetDay(event.target.value)
+                setError('')
+              }}
               placeholder="Enter simulation day"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? 'seek-error' : undefined}
             />
 
             <button type="submit">
               Go
             </button>
           </div>
+
+          {error && (
+            <p id="seek-error" role="alert" className="seek-error">
+              {error}
+            </p>
+          )}
         </form>
       </div>
     </section>
