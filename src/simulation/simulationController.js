@@ -1,7 +1,7 @@
-
 import {
   advanceSimulationTime,
   createSimulationClock,
+  seekSimulationToDay,
 } from "./simulationClock.js";
 
 /**
@@ -31,6 +31,11 @@ export function createSimulationController({
   function reset() {
     clock.elapsedDays = 0;
     isPlaying = false;
+  }
+
+  function seekToDay(targetDay) {
+    clock.elapsedDays = seekSimulationToDay(targetDay);
+    return clock.elapsedDays;
   }
 
   function setSpeed(newSpeed) {
@@ -65,6 +70,7 @@ export function createSimulationController({
     play,
     pause,
     reset,
+    seekToDay,
     setSpeed,
     update,
     getState,

@@ -1,4 +1,3 @@
-
 /**
  * Advances simulation time.
  *
@@ -25,6 +24,24 @@ export function advanceSimulationTime(
   }
 
   return elapsedDays + deltaSeconds * speed;
+}
+
+/**
+ * Validates and normalizes a target simulation day for seeking.
+ *
+ * @param {number} targetDay - Target simulation time in days.
+ * @returns {number} Validated target day.
+ */
+export function seekSimulationToDay(targetDay) {
+  if (typeof targetDay !== "number" || !Number.isFinite(targetDay)) {
+    throw new Error("Target day must be a valid finite number");
+  }
+
+  if (targetDay < 0) {
+    throw new Error("Target day cannot be negative");
+  }
+
+  return targetDay;
 }
 
 /**

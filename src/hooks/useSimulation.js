@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import { createSimulationController } from "../simulation/simulationController.js";
 
@@ -25,6 +24,15 @@ export function useSimulation() {
     controller.reset();
     setSimulationState(controller.getState());
   }, [controller]);
+
+  const seekToDay = useCallback(
+    (day) => {
+      const updatedElapsedDays = controller.seekToDay(day);
+      setSimulationState(controller.getState());
+      return updatedElapsedDays;
+    },
+    [controller]
+  );
 
   const setSpeed = useCallback(
     (speed) => {
@@ -61,6 +69,7 @@ export function useSimulation() {
     play,
     pause,
     reset,
+    seekToDay,
     setSpeed,
   };
 }
