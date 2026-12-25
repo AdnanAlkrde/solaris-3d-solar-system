@@ -149,5 +149,12 @@ function ComparisonPanel({ planets }) {
     </section>
   )
 }
+export default
+ComparisonPanel
 
-export default ComparisonPanel
+
+
+
+
+
+
