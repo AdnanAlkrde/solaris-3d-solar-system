@@ -1,8 +1,9 @@
+
 function Header() {
   return (
     <header className="app-header">
       <div className="header-brand">
-        <div className="brand-icon">
+        <div className="brand-icon" aria-hidden="true">
           <span>✦</span>
         </div>
 
@@ -13,8 +14,8 @@ function Header() {
       </div>
 
       <div className="header-status">
-       
-       
+        <span className="status-dot" />
+        <span>SPACE EXPLORATION</span>
       </div>
     </header>
   )

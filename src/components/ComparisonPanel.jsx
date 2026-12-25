@@ -1,55 +1,63 @@
+
 import { useState } from 'react'
 
-function ComparisonPanel({ planets }) {
-  const [planetAId, setPlanetAId] = useState(planets?.[0]?.id || '')
-  const [planetBId, setPlanetBId] = useState(
-    planets?.[2]?.id || planets?.[1]?.id || '',
-  )
+function ComparisonPanel({ planets = [] }) {
+  const [planetAId, setPlanetAId] = useState('')
+  const [planetBId, setPlanetBId] = useState('')
 
-  if (!planets || planets.length < 2) return null
+  if (planets.length < 2) return null
 
-  const planetA = planets.find((planet) => planet.id === planetAId) || planets[0]
-  const planetB = planets.find((planet) => planet.id === planetBId) || planets[1]
+  const planetA =
+    planets.find((planet) => planet.id === planetAId) || planets[0]
+
+  const selectedB = planets.find((planet) => planet.id === planetBId)
+
+  const planetB =
+    selectedB && selectedB.id !== planetA.id
+      ? selectedB
+      : planets.find((planet) => planet.id !== planetA.id)
 
   const comparisonItems = [
-    {
-      label: 'Radius',
-      unit: 'km',
-      key: 'radiusKm',
-    },
-    {
-      label: 'Distance from Sun',
-      unit: 'AU',
-      key: 'semiMajorAxisAU',
-    },
-    {
-      label: 'Orbital Period',
-      unit: 'days',
-      key: 'orbitalPeriodDays',
-    },
-    {
-      label: 'Rotation Period',
-      unit: 'hours',
-      key: 'rotationPeriodHours',
-    },
-    {
-      label: 'Axial Tilt',
-      unit: 'deg',
-      key: 'axialTiltDeg',
-    },
-    {
-      label: 'Eccentricity',
-      unit: '',
-      key: 'eccentricity',
-    },
+    { label: 'Radius', unit: 'km', key: 'radiusKm' },
+    { label: 'Distance from Sun', unit: 'AU', key: 'semiMajorAxisAU' },
+    { label: 'Orbital Period', unit: 'days', key: 'orbitalPeriodDays' },
+    { label: 'Rotation Period', unit: 'hours', key: 'rotationPeriodHours' },
+    { label: 'Axial Tilt', unit: 'deg', key: 'axialTiltDeg' },
+    { label: 'Eccentricity', unit: '', key: 'eccentricity' },
   ]
 
-  const formatValue = (value) => {
-    if (value === undefined || value === null) return 'N/A'
+  const getNumber = (value) => {
+    if (value === null || value === undefined || value === '') {
+      return null
+    }
 
-    return Number(value).toLocaleString('en-US', {
+    const number = Number(value)
+    return Number.isFinite(number) ? number : null
+  }
+
+  const formatValue = (value) => {
+    const number = getNumber(value)
+
+    if (number === null) return 'N/A'
+
+    return number.toLocaleString('en-US', {
       maximumFractionDigits: 6,
     })
+  }
+
+  const getComparison = (valueA, valueB) => {
+    if (valueA === null || valueB === null) {
+      return { difference: null, winner: null }
+    }
+
+    if (valueA === valueB) {
+      return { difference: 0, winner: 'equal' }
+    }
+
+    return {
+      difference: Math.abs(valueA - valueB),
+      winner: valueA > valueB ? 'a' : 'b',
+    }
   }
 
   return (
@@ -73,23 +81,27 @@ function ComparisonPanel({ planets }) {
       </div>
 
       <div className="comparison-content">
-        <div className="comparison-header">
+        <header className="comparison-header">
           <span className="comparison-eyebrow">
             SOLARIS / DATA ANALYSIS
           </span>
 
-          <h2>PLANET COMPARISON</h2>
+          <h2>ADVANCED PLANET COMPARISON</h2>
 
-          <p>Explore the differences between two planets</p>
-        </div>
+          <p>
+            Compare astronomical properties and explore the
+            differences between two planets.
+          </p>
+        </header>
 
         <div className="comparison-selectors">
           <div className="comparison-select-group">
-            <label>PLANET A</label>
+            <label htmlFor="planet-a-select">PLANET A</label>
 
             <select
+              id="planet-a-select"
               value={planetA.id}
-              onChange={(e) => setPlanetAId(e.target.value)}
+              onChange={(event) => setPlanetAId(event.target.value)}
             >
               {planets.map((planet) => (
                 <option key={planet.id} value={planet.id}>
@@ -102,14 +114,19 @@ function ComparisonPanel({ planets }) {
           <span className="comparison-vs">VS</span>
 
           <div className="comparison-select-group">
-            <label>PLANET B</label>
+            <label htmlFor="planet-b-select">PLANET B</label>
 
             <select
+              id="planet-b-select"
               value={planetB.id}
-              onChange={(e) => setPlanetBId(e.target.value)}
+              onChange={(event) => setPlanetBId(event.target.value)}
             >
               {planets.map((planet) => (
-                <option key={planet.id} value={planet.id}>
+                <option
+                  key={planet.id}
+                  value={planet.id}
+                  disabled={planet.id === planetA.id}
+                >
                   {planet.name}
                 </option>
               ))}
@@ -117,28 +134,81 @@ function ComparisonPanel({ planets }) {
           </div>
         </div>
 
+        <div className="comparison-legend">
+          <span className="legend-item legend-higher">
+            <span className="legend-dot" />
+            Higher value
+          </span>
+
+          <span className="legend-item legend-lower">
+            <span className="legend-dot" />
+            Lower value
+          </span>
+
+          <span className="legend-item legend-equal">
+            <span className="legend-dot" />
+            Equal values
+          </span>
+        </div>
+
         <div className="comparison-table">
           <div className="comparison-row comparison-table-header">
             <span>PROPERTY</span>
             <span>{planetA.name.toUpperCase()}</span>
             <span>{planetB.name.toUpperCase()}</span>
+            <span>DIFFERENCE</span>
           </div>
 
-          {comparisonItems.map((item) => (
-            <div className="comparison-row" key={item.key}>
-              <span className="comparison-label">{item.label}</span>
+          {comparisonItems.map((item) => {
+            const valueA = getNumber(planetA[item.key])
+            const valueB = getNumber(planetB[item.key])
+            const comparison = getComparison(valueA, valueB)
 
-              <span className="comparison-value">
-                {formatValue(planetA[item.key])}
-                {item.unit && <small> {item.unit}</small>}
-              </span>
+            return (
+              <div className="comparison-row" key={item.key}>
+                <span className="comparison-label">
+                  {item.label}
+                </span>
 
-              <span className="comparison-value">
-                {formatValue(planetB[item.key])}
-                {item.unit && <small> {item.unit}</small>}
-              </span>
-            </div>
-          ))}
+                <span
+                  className={`comparison-value ${
+                    comparison.winner === 'a'
+                      ? 'comparison-higher'
+                      : comparison.winner === 'b'
+                        ? 'comparison-lower'
+                        : ''
+                  }`}
+                >
+                  {formatValue(valueA)}
+                  {item.unit && valueA !== null && (
+                    <small> {item.unit}</small>
+                  )}
+                </span>
+
+                <span
+                  className={`comparison-value ${
+                    comparison.winner === 'b'
+                      ? 'comparison-higher'
+                      : comparison.winner === 'a'
+                        ? 'comparison-lower'
+                        : ''
+                  }`}
+                >
+                  {formatValue(valueB)}
+                  {item.unit && valueB !== null && (
+                    <small> {item.unit}</small>
+                  )}
+                </span>
+
+                <span className="comparison-difference">
+                  {formatValue(comparison.difference)}
+                  {item.unit && comparison.difference !== null && (
+                    <small> {item.unit}</small>
+                  )}
+                </span>
+              </div>
+            )
+          })}
         </div>
 
         <div className="comparison-footer">
@@ -149,12 +219,5 @@ function ComparisonPanel({ planets }) {
     </section>
   )
 }
-export default
-ComparisonPanel
 
-
-
-
-
-
-
+export default ComparisonPanel
