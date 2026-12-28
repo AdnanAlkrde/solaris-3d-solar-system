@@ -20,7 +20,7 @@ export const planetData = [
     orbitalPeriodDays: 224.7,
     rotationPeriodHours: -5832.5,
     axialTiltDeg: 177.4,
-    eccentricity: 0.007,
+    eccentricity: 0.007, 
     visualRadius: 0.65,
     visualOrbitRadius: 11,
   },
