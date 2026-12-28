@@ -95,7 +95,9 @@ function Planet({
   onSelect,
   showLabels,
 }) {
-  const texture = useTexture(`/planets/${planet.id}.jpg`)
+  const texture = useTexture(
+    `${import.meta.env.BASE_URL}planets/${planet.id}.jpg`
+  )
 
   const position = getPlanetPosition(planet, elapsedDays)
   const rotation = getPlanetRotation(planet, elapsedDays)

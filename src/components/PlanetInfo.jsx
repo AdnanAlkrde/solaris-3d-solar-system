@@ -72,7 +72,7 @@ function PlanetInfo({ planet, onClose }) {
           <div className="planet-info-orbit orbit-two" />
 
           <img
-            src={`/planets/${planet.id}.jpg`}
+            src={`${import.meta.env.BASE_URL}planets/${planet.id}.jpg`}
             alt={`${planet.name} planet`}
             className="planet-info-image"
           />

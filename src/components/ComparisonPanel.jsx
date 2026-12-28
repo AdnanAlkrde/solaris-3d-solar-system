@@ -66,14 +66,14 @@ function ComparisonPanel({ planets = [] }) {
         <div
           className="comparison-planet-bg comparison-planet-bg-a"
           style={{
-            backgroundImage: `url('/planets/${planetA.id}.jpg')`,
+            backgroundImage: `url('${import.meta.env.BASE_URL}planets/${planetA.id}.jpg')`,
           }}
         />
 
         <div
           className="comparison-planet-bg comparison-planet-bg-b"
           style={{
-            backgroundImage: `url('/planets/${planetB.id}.jpg')`,
+            backgroundImage: `url('${import.meta.env.BASE_URL}planets/${planetB.id}.jpg')`,
           }}
         />
 
