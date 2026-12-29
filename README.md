@@ -1,25 +1,10 @@
 # ☀️ SOLARIS — Interactive 3D Solar System
 
-<p align="center">
-  **Explore the Solar System in an Interactive 3D Experience**
-</p>
+\<p align="center">   \<strong>Explore the Solar System in an Interactive 3D Experience\</strong> \</p>
 
-<p align="center">
-  <a href="https://adnanalkrde.github.io/solaris-3d-solar-system/">
-    <img src="https://img.shields.io/badge/🚀_Live_Demo-Explore_Solaris-8B5CF6?style=for-the-badge" alt="Live Demo"/>
-  </a>
-  <a href="https://github.com/AdnanAlkrde/solaris-3d-solar-system">
-    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub Repository"/>
-  </a>
-</p>
+\<p align="center">   \<a href="[https://adnanalkrde.github.io/solaris-3d-solar-system/](https://adnanalkrde.github.io/solaris-3d-solar-system/)">     \<img src="[https://img.shields.io/badge/🚀\_Live_Demo-Explore_Solaris-8B5CF6?style=for-the-badge](https://img.shields.io/badge/🚀_Live_Demo-Explore_Solaris-8B5CF6?style=for-the-badge)" alt="Live Demo"/>   \</a>   \<a href="[https://github.com/AdnanAlkrde/solaris-3d-solar-system](https://github.com/AdnanAlkrde/solaris-3d-solar-system)">     \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository"/>   \</a> \</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black" alt="React"/>
-  <img src="https://img.shields.io/badge/Three.js-3D_Rendering-black?style=flat&logo=threedotjs" alt="Three.js"/>
-  <img src="https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite"/>
-  <img src="https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat&logo=javascript&logoColor=black" alt="JavaScript"/>
-  <img src="https://img.shields.io/badge/Status-Completed-success?style=flat" alt="Project Status"/>
-</p>
+\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=flat\&logo=react\&logoColor=black)" alt="React"/>   \<img src="[https://img.shields.io/badge/Three.js-3D_Rendering-black?style=flat&logo=threedotjs](https://img.shields.io/badge/Three.js-3D_Rendering-black?style=flat\&logo=threedotjs)" alt="Three.js"/>   \<img src="[https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646CFF?style=flat\&logo=vite\&logoColor=white)" alt="Vite"/>   \<img src="[https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat\&logo=javascript\&logoColor=black)" alt="JavaScript"/>   \<img src="[https://img.shields.io/badge/Status-Completed-success?style=flat](https://img.shields.io/badge/Status-Completed-success?style=flat)" alt="Project Status"/> \</p>
 
 ---
 
@@ -31,9 +16,32 @@ The project provides an immersive way to explore the Sun and the eight planets t
 
 SOLARIS combines 3D visualization, orbital mechanics, and interactive user interface components into one educational experience.
 
+## 📸 Project Screenshots
+
+Explore the main interfaces of SOLARIS:
+
+### 🌌 Interactive 3D Solar System
+
+\<p align="center">   \<img src="public/screenshots/solar-system.png" alt="SOLARIS Interactive 3D Solar System" width="100%"/> \</p>
+
+### 🌍 Planet Information
+
+\<p align="center">
+&#x20; \<img src="public/screenshots/planet-information.png" alt="Planet Information Interface" width="100%"/>
+\</p>
+
+### 🪐 Planet Comparison
+
+\<p align="center">
+&#x20; \<img src="public/screenshots/planet-comparison.png" alt="Planet Comparison Interface" width="100%"/>
+\</p>
+
+---
+
 ## ✨ Features
 
 ### 🪐 Interactive 3D Solar System
+
 - Explore the Sun and all eight planets.
 - View planetary orbits in a 3D environment.
 - Observe planetary axial rotation.
@@ -41,6 +49,7 @@ SOLARIS combines 3D visualization, orbital mechanics, and interactive user inter
 - Navigate through a star-filled space environment.
 
 ### 🎮 Interactive Controls
+
 - Play, pause, and reset the simulation.
 - Adjust simulation speed.
 - Rotate, zoom, and pan around the 3D scene.
@@ -50,11 +59,13 @@ SOLARIS combines 3D visualization, orbital mechanics, and interactive user inter
 - Reset the camera to the overall Solar System view.
 
 ### 🔭 Planet Information
+
 - Explore individual planet information.
 - View astronomical properties stored in the project dataset.
 - Compare planets through the comparison interface.
 
 ### 🌠 Visual Experience
+
 - Real-time 3D rendering.
 - Planet textures and lighting.
 - Responsive interface styling.
@@ -62,16 +73,16 @@ SOLARIS combines 3D visualization, orbital mechanics, and interactive user inter
 
 ## 🛠️ Built With
 
-| Technology | Purpose |
-|---|---|
-| React 19 | User interface and component architecture |
-| Three.js | 3D graphics and rendering |
-| React Three Fiber | React renderer for Three.js |
-| React Three Drei | 3D helpers and controls |
-| JavaScript | Simulation logic and application functionality |
-| CSS3 | Layout, styling, and responsive design |
-| Vite | Development server and build tooling |
-| ESLint | Code quality and linting |
+| Technology        | Purpose                                        |
+| ----------------- | ---------------------------------------------- |
+| React 19          | User interface and component architecture      |
+| Three.js          | 3D graphics and rendering                      |
+| React Three Fiber | React renderer for Three.js                    |
+| React Three Drei  | 3D helpers and controls                        |
+| JavaScript        | Simulation logic and application functionality |
+| CSS3              | Layout, styling, and responsive design         |
+| Vite              | Development server and build tooling           |
+| ESLint            | Code quality and linting                       |
 
 ## 🚀 Getting Started
 
@@ -121,12 +132,12 @@ http://localhost:5173/
 
 ## 📦 Available Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Starts the development server |
-| `npm run build` | Builds the application for production |
+| Command           | Description                           |
+| ----------------- | ------------------------------------- |
+| `npm run dev`     | Starts the development server         |
+| `npm run build`   | Builds the application for production |
 | `npm run preview` | Previews the production build locally |
-| `npm run lint` | Runs ESLint checks |
+| `npm run lint`    | Runs ESLint checks                    |
 
 ## 📁 Project Structure
 
@@ -134,19 +145,23 @@ http://localhost:5173/
 solaris-3d-solar-system/
 │
 ├── public/
-│   └── planets/             # Planet texture assets
+│   ├── planets/                 # Planet texture assets
+│   └── screenshots/             # Project screenshots
+│       ├── solar-system.png
+│       ├── planet-information.png
+│       └── planet-comparison.png
 │
 ├── src/
-│   ├── components/          # UI components
-│   ├── data/                # Planetary data
-│   ├── hooks/               # Custom React hooks
-│   ├── scene/               # Three.js 3D scene
-│   ├── simulation/          # Orbital and rotation mechanics
-│   ├── styles/              # Application styles
+│   ├── components/              # UI components
+│   ├── data/                    # Planetary data
+│   ├── hooks/                   # Custom React hooks
+│   ├── scene/                   # Three.js 3D scene
+│   ├── simulation/              # Orbital and rotation mechanics
+│   ├── styles/                  # Application styles
 │   │
-│   ├── App.jsx              # Main application
-│   ├── main.jsx              # Application entry point
-│   └── index.css             # Global styles
+│   ├── App.jsx                  # Main application
+│   ├── main.jsx                 # Application entry point
+│   └── index.css                # Global styles
 │
 ├── index.html
 ├── package.json
@@ -186,11 +201,11 @@ The team used Git and GitHub for version control, feature branches, and collabor
 
 Explore the deployed application:
 
-<p align="center">
-  <a href="https://adnanalkrde.github.io/solaris-3d-solar-system/">
-    **🚀 Launch SOLARIS**
-  </a>
-</p>
+\<p align="center">
+&#x20; \<a href="[https://adnanalkrde.github.io/solaris-3d-solar-system/](https://adnanalkrde.github.io/solaris-3d-solar-system/)">
+&#x20;   \<strong>🚀 Launch SOLARIS\</strong>
+&#x20; \</a>
+\</p>
 
 ## 🎯 Project Goals
 
@@ -202,10 +217,10 @@ Explore the deployed application:
 
 ---
 
-<p align="center">
-  **Made with ☀️ and curiosity about the universe.**
-</p>
+\<p align="center">
+&#x20; \<strong>Made with ☀️ and curiosity about the universe.\</strong>
+\</p>
 
-<p align="center">
-  © SOLARIS — Interactive 3D Solar System
-</p>
+\<p align="center">
+&#x20; © SOLARIS — Interactive 3D Solar System
+\</p>
