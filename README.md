@@ -1,10 +1,15 @@
 # ☀️ SOLARIS — Interactive 3D Solar System
 
-\<p align="center">   \<strong>Explore the Solar System in an Interactive 3D Experience\</strong> \</p>
+**Explore the Solar System in an Interactive 3D Experience**
 
-\<p align="center">   \<a href="[https://adnanalkrde.github.io/solaris-3d-solar-system/](https://adnanalkrde.github.io/solaris-3d-solar-system/)">     \<img src="[https://img.shields.io/badge/🚀\_Live_Demo-Explore_Solaris-8B5CF6?style=for-the-badge](https://img.shields.io/badge/🚀_Live_Demo-Explore_Solaris-8B5CF6?style=for-the-badge)" alt="Live Demo"/>   \</a>   \<a href="[https://github.com/AdnanAlkrde/solaris-3d-solar-system](https://github.com/AdnanAlkrde/solaris-3d-solar-system)">     \<img src="[https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge\&logo=github)" alt="GitHub Repository"/>   \</a> \</p>
+[![Live Demo](https://img.shields.io/badge/🚀_Live_Demo-Explore_Solaris-8B5CF6?style=for-the-badge)](https://adnanalkrde.github.io/solaris-3d-solar-system/)
+[![GitHub Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/AdnanAlkrde/solaris-3d-solar-system)
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=flat\&logo=react\&logoColor=black)" alt="React"/>   \<img src="[https://img.shields.io/badge/Three.js-3D_Rendering-black?style=flat&logo=threedotjs](https://img.shields.io/badge/Three.js-3D_Rendering-black?style=flat\&logo=threedotjs)" alt="Three.js"/>   \<img src="[https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-8-646CFF?style=flat\&logo=vite\&logoColor=white)" alt="Vite"/>   \<img src="[https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat\&logo=javascript\&logoColor=black)" alt="JavaScript"/>   \<img src="[https://img.shields.io/badge/Status-Completed-success?style=flat](https://img.shields.io/badge/Status-Completed-success?style=flat)" alt="Project Status"/> \</p>
+![React](https://img.shields.io/badge/React-19-61DAFB?style=flat&logo=react&logoColor=black)
+![Three.js](https://img.shields.io/badge/Three.js-3D_Rendering-black?style=flat&logo=threedotjs)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Status](https://img.shields.io/badge/Status-Completed-success?style=flat)
 
 ---
 
@@ -22,19 +27,15 @@ Explore the main interfaces of SOLARIS:
 
 ### 🌌 Interactive 3D Solar System
 
-\<p align="center">   \<img src="public/screenshots/solar-system.png" alt="SOLARIS Interactive 3D Solar System" width="100%"/> \</p>
+![SOLARIS Interactive 3D Solar System](public/screenshots/solar-system.png)
 
 ### 🌍 Planet Information
 
-\<p align="center">
-&#x20; \<img src="public/screenshots/planet-information.png" alt="Planet Information Interface" width="100%"/>
-\</p>
+![Planet Information Interface](public/screenshots/planet-information.png)
 
 ### 🪐 Planet Comparison
 
-\<p align="center">
-&#x20; \<img src="public/screenshots/planet-comparison.png" alt="Planet Comparison Interface" width="100%"/>
-\</p>
+![Planet Comparison Interface](public/screenshots/planet-comparison.png)
 
 ---
 
@@ -73,16 +74,16 @@ Explore the main interfaces of SOLARIS:
 
 ## 🛠️ Built With
 
-| Technology        | Purpose                                        |
-| ----------------- | ---------------------------------------------- |
-| React 19          | User interface and component architecture      |
-| Three.js          | 3D graphics and rendering                      |
-| React Three Fiber | React renderer for Three.js                    |
-| React Three Drei  | 3D helpers and controls                        |
-| JavaScript        | Simulation logic and application functionality |
-| CSS3              | Layout, styling, and responsive design         |
-| Vite              | Development server and build tooling           |
-| ESLint            | Code quality and linting                       |
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface and component architecture |
+| Three.js | 3D graphics and rendering |
+| React Three Fiber | React renderer for Three.js |
+| React Three Drei | 3D helpers and controls |
+| JavaScript | Simulation logic and application functionality |
+| CSS3 | Layout, styling, and responsive design |
+| Vite | Development server and build tooling |
+| ESLint | Code quality and linting |
 
 ## 🚀 Getting Started
 
@@ -132,12 +133,12 @@ http://localhost:5173/
 
 ## 📦 Available Scripts
 
-| Command           | Description                           |
-| ----------------- | ------------------------------------- |
-| `npm run dev`     | Starts the development server         |
-| `npm run build`   | Builds the application for production |
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Builds the application for production |
 | `npm run preview` | Previews the production build locally |
-| `npm run lint`    | Runs ESLint checks                    |
+| `npm run lint` | Runs ESLint checks |
 
 ## 📁 Project Structure
 
@@ -183,7 +184,9 @@ The simulation includes:
 
 The simulation is designed as an educational visualization rather than a precision astronomical simulator.
 
-**Scientific Visualization Note:** Planet sizes and orbital distances are visually adjusted to make the Solar System easier to explore. Therefore, the displayed proportions and distances are not to scale. Astronomical values are represented separately in the planetary dataset.
+**Scientific Visualization Note:**
+
+Planet sizes and orbital distances are visually adjusted to make the Solar System easier to explore. Therefore, the displayed proportions and distances are not to scale. Astronomical values are represented separately in the planetary dataset.
 
 ## 👥 Team Project
 
@@ -201,11 +204,7 @@ The team used Git and GitHub for version control, feature branches, and collabor
 
 Explore the deployed application:
 
-\<p align="center">
-&#x20; \<a href="[https://adnanalkrde.github.io/solaris-3d-solar-system/](https://adnanalkrde.github.io/solaris-3d-solar-system/)">
-&#x20;   \<strong>🚀 Launch SOLARIS\</strong>
-&#x20; \</a>
-\</p>
+**[🚀 Launch SOLARIS](https://adnanalkrde.github.io/solaris-3d-solar-system/)**
 
 ## 🎯 Project Goals
 
@@ -217,10 +216,6 @@ Explore the deployed application:
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Made with ☀️ and curiosity about the universe.\</strong>
-\</p>
+**Made with ☀️ and curiosity about the universe.**
 
-\<p align="center">
-&#x20; © SOLARIS — Interactive 3D Solar System
-\</p>
+© SOLARIS — Interactive 3D Solar System
